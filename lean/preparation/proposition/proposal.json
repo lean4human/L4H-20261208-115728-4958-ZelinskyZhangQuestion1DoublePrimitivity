@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ that are both primitive non-deficient and $\\mathrm{KL}$-primitive?",
+      "id": "question-1",
+      "lean_fragment": "∀ B : ℕ, ∃ n : ℕ, B < n ∧ 0 < n ∧\n    zzQuestionOnePrimitiveNonDeficient n ∧ zzQuestionOneKLPrimitive n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both sums run over the positive divisors, including $1$ and $n$. The proper-divisor conditions use $1\\le d<n$ with $d\\mid n$.",
+      "id": "positive-divisors",
+      "lean_fragment": "∀ d ∈ n.divisors, d < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is primitive non-deficient if $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$.",
+      "id": "primitive-non-deficiency",
+      "lean_fragment": "2 * n ≤ ArithmeticFunction.sigma 1 n ∧\n    ∀ d ∈ n.divisors, d < n → ArithmeticFunction.sigma 1 d < 2 * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{KL}(n)=\\sum_{d\\mid n}d\\log\\!\\left(\\frac{d}{2\\varphi(d)}\\right).",
+      "id": "equation-6",
+      "lean_fragment": "∑ d ∈ n.divisors, (d : ℝ) * Real.log ((d : ℝ) / (2 * (Nat.totient d : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $\\mathrm{KL}$-primitive if $\\mathrm{KL}(n)\\ge 0$ and $\\mathrm{KL}(d)<0$ for every positive proper divisor $d$ of $n$.",
+      "id": "kl-primitivity",
+      "lean_fragment": "0 ≤ zzQuestionOneKL n ∧\n    ∀ d ∈ n.divisors, d < n → zzQuestionOneKL d < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78fc8b07ffeddc25153df48ec3534f69aed2744d",
+  "reading": {
+    "en": {
+      "contribution": "Lean expresses infinitude by requiring a witness above each natural bound. The cited TrureTuring proof uses 2^k p with a prime p in (3·2^k/2, 7·2^k/4] for sufficiently large k and verifies both inequalities on every positive proper divisor.",
+      "credit": "Joshua Zelinsky and Kyle Zhang posed the question in arXiv:2501.04209v1 on 8 January 2025 and retained it in v2 (6 February 2025), §4, Question 1, printed p. 12. TrureTuring contributors later supplied the affirmative formal proof in ZelinskyZhangDoublePrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "The question asks whether there are infinitely many positive integers where the divisor sum and the totient-weighted logarithmic sum first reach their respective thresholds together.",
+      "statement": "Are there infinitely many positive integers $n$ that are both primitive non-deficient and $\\mathrm{KL}$-primitive?\n\nWrite $\\sigma(n)=\\sum_{d\\mid n} d$ and let $\\varphi$ be Euler’s totient function. Define\n$$\n\\mathrm{KL}(n)=\\sum_{d\\mid n}d\\log\\!\\left(\\frac{d}{2\\varphi(d)}\\right).\n$$\nA positive integer $n$ is primitive non-deficient if $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$. It is $\\mathrm{KL}$-primitive if $\\mathrm{KL}(n)\\ge 0$ and $\\mathrm{KL}(d)<0$ for every positive proper divisor $d$ of $n$.",
+      "title": "Zelinsky–Zhang Question 1 on primitive non-deficiency and KL-primitivity"
+    },
+    "zh": {
+      "contribution": "Lean 将无穷性写成任意自然数界之上都有同时满足两项本原条件的正整数。上游证明对充分大的 k 选取区间 (3·2^k/2, 7·2^k/4] 内的素数 p，逐类核对 2^k p 的正真因子。",
+      "credit": "Joshua Zelinsky 与 Kyle Zhang 在 2025 年 1 月 8 日的 arXiv 初版提出问题 1，v2 第 4 节第 12 页保留该题。TrureTuring 贡献者随后给出肯定解答，正式声明为固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 ZelinskyZhangDoublePrimitive.result。",
+      "motivation": "考察因子和及基于欧拉函数的加权对数和能否在无穷多个正整数处同时达到各自阈值，而每个正真因子都严格低于这两项阈值。",
+      "statement": "是否存在无穷多个正整数 $n$，同时为本原非亏数和 $\\mathrm{KL}$-本原数？\n\n记 $\\sigma(n)=\\sum_{d\\mid n} d$，以 $\\varphi$ 表示欧拉函数。定义\n$$\n\\mathrm{KL}(n)=\\sum_{d\\mid n}d\\log\\!\\left(\\frac{d}{2\\varphi(d)}\\right).\n$$\n若正整数 $n$ 满足 $\\sigma(n)\\ge 2n$，且其每个正真因子 $d$ 都满足 $\\sigma(d)<2d$，则称 $n$ 为本原非亏数。若 $\\mathrm{KL}(n)\\ge 0$，且 $n$ 的每个正真因子 $d$ 都满足 $\\mathrm{KL}(d)<0$，则称 $n$ 为 $\\mathrm{KL}$-本原数。",
+      "title": "Zelinsky–Zhang 问题 1 中本原非亏数与 KL-本原数交集的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115728-4958-ZelinskyZhangQuestion1DoublePrimitivity",
+  "review_scope": {
+    "boundary_cases": "B = 0 still requires a positive witness. Both sums include 1 and n. The strict divisor bound excludes n itself. Equalities σ(n)=2n and KL(n)=0 are allowed at n. For n=1 the proper-divisor checks are empty, and σ(1)=1 and KL(1)=-log 2 fail their respective thresholds.",
+    "correspondence": {
+      "conclusion": "The positive integers satisfying both primitive properties form an infinite set, expressed in Lean by existence above every natural bound.",
+      "correspondence": "The non-deficient condition from §1 pp. 2–3 and the KL condition from §4 Definition 1 both apply to the same positive n. Each predicate tests all positive proper divisors with the strict inequality specified in the source. Infinite subsets of ℕ are exactly the unbounded ones.",
+      "definitions": "Equation (6) sums d times log(d/(2φ(d))) over the positive divisors. ArithmeticFunction.sigma 1 n is the sum of the positive divisors of n. Definition 1 supplies the KL thresholds.",
+      "hypotheses": "Candidates are positive integers. Each proper divisor d belongs to n.divisors and satisfies d < n. Question 1 allows every parity and every factorization.",
+      "reviewer": "site-review-Q8kyVAjgYU2EQqf8lrJGX01p-XPw6IgFXdyOT4w6yp0",
+      "scope": "Joshua Zelinsky and Kyle Zhang posed the question in arXiv:2501.04209v1 on 8 January 2025 and retained it in v2 (6 February 2025), §4, Question 1, printed p. 12. TrureTuring contributors later supplied the affirmative formal proof in ZelinskyZhangDoublePrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "source_statement": "Question 1 in both arXiv versions asks whether there are infinitely many n which are both primitive non-deficient and KL-primitive."
+    },
+    "dependencies": "Mathlib's Nat.divisors enumerates the positive divisors of positive n, ArithmeticFunction.sigma 1 sums them, Nat.totient is Euler's totient, and Real.log is the natural logarithm.",
+    "domains": "Candidates are positive integers. Each proper divisor d belongs to n.divisors and satisfies d < n. Question 1 allows every parity and every factorization.",
+    "nonvacuity": "The two thresholds apply to the same witness. Infinite subsets of ℕ meet the complement of each finite initial segment, and a set with a witness above every natural bound is infinite.",
+    "preparer": "site-publication-78fc8b07ffeddc25153df48ec3534f69aed2744d",
+    "reviewer": "site-review-Q8kyVAjgYU2EQqf8lrJGX01p-XPw6IgFXdyOT4w6yp0",
+    "source_sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27",
+    "target_digest": "4906b6b19df24b1e60c0a860cae0d4c20ce07818bc0470af5813f7bfbfa38cfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky",
+      "Kyle Zhang"
+    ],
+    "locator": "arXiv:2501.04209v2, §4, Question 1 and Definition 1, printed p. 12. The divisor sum and equation (6) are in §1, p. 2. The definition of primitive non-deficiency is in §1, p. 3, following the discussion on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky and Kyle Zhang posed Question 1 in the 2025 preprint. TrureTuring contributors later proved the affirmative answer by choosing a prime p in (3·2^k/2, 7·2^k/4] for large k and checking both divisor inequalities for n = 2^k p and all of its positive proper divisors. The exact formal result is ZelinskyZhangDoublePrimitive.result.",
+    "revision": "78fc8b07ffeddc25153df48ec3534f69aed2744d",
+    "sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27"
+  },
+  "source_digest": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27",
+  "sources": {
+    "README.md": {
+      "sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\nimport Mathlib.Data.Nat.Totient\n\nopen scoped BigOperators\n\n/-- Zelinsky and Zhang, equation (6). -/\nnoncomputable def zzQuestionOneKL (n : ℕ) : ℝ :=\n  ∑ d ∈ n.divisors, (d : ℝ) * Real.log ((d : ℝ) / (2 * (Nat.totient d : ℝ)))\n\n/-- A non-deficient number whose positive proper divisors are all deficient. -/\ndef zzQuestionOnePrimitiveNonDeficient (n : ℕ) : Prop :=\n  2 * n ≤ ArithmeticFunction.sigma 1 n ∧\n    ∀ d ∈ n.divisors, d < n → ArithmeticFunction.sigma 1 d < 2 * d\n\n/-- Zelinsky and Zhang, Definition 1. -/\ndef zzQuestionOneKLPrimitive (n : ℕ) : Prop :=\n  0 ≤ zzQuestionOneKL n ∧\n    ∀ d ∈ n.divisors, d < n → zzQuestionOneKL d < 0\n\n/-- Zelinsky and Zhang, arXiv:2501.04209v2, Question 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ n : ℕ, B < n ∧ 0 < n ∧\n    zzQuestionOnePrimitiveNonDeficient n ∧ zzQuestionOneKLPrimitive n\n",
+    "state": "preparing",
+    "target_digest": "4906b6b19df24b1e60c0a860cae0d4c20ce07818bc0470af5813f7bfbfa38cfe"
+  },
+  "target_id": "proposition"
+}
