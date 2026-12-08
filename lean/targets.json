@@ -24,6 +24,30 @@
           "value": "这个问题问是否存在任意大的正整数，其因子和至少为本数的两倍，且基于欧拉函数的加权对数和非负，而每个正真因子的这两项和都严格低于各自的阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "B = 0 still requires a positive witness. Both sums include 1 and n. The strict divisor bound excludes n itself. Equalities σ(n)=2n and KL(n)=0 are allowed at n. For n=1 the proper-divisor checks are empty, and σ(1)=1 and KL(1)=-log 2 fail their respective thresholds.",
+        "correspondence": {
+          "conclusion": "The positive integers satisfying both primitive properties form an infinite set, expressed in Lean by existence above every natural bound.",
+          "correspondence": "The non-deficient condition from §1 pp. 2–3 and the KL condition from §4 Definition 1 both apply to the same positive n. Each predicate tests all positive proper divisors with the strict inequality specified in the source. Infinite subsets of ℕ are exactly the unbounded ones.",
+          "definitions": "Equation (6) sums d times log(d/(2φ(d))) over the positive divisors. ArithmeticFunction.sigma 1 n is the sum of the positive divisors of n. Definition 1 supplies the KL thresholds.",
+          "hypotheses": "Candidates are positive integers. Each proper divisor d belongs to n.divisors and satisfies d < n. Question 1 allows every parity and every factorization.",
+          "reviewer": "site-review-Q8kyVAjgYU2EQqf8lrJGX01p-XPw6IgFXdyOT4w6yp0",
+          "scope": "Joshua Zelinsky and Kyle Zhang posed the question in arXiv:2501.04209v1 on 8 January 2025 and retained it in v2 (6 February 2025), §4, Question 1, printed p. 12. TrureTuring contributors later supplied the affirmative formal proof in ZelinskyZhangDoublePrimitive.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+          "source_statement": "Question 1 in both arXiv versions asks whether there are infinitely many n which are both primitive non-deficient and KL-primitive."
+        },
+        "dependencies": "Mathlib's Nat.divisors enumerates the positive divisors of positive n, ArithmeticFunction.sigma 1 sums them, Nat.totient is Euler's totient, and Real.log is the natural logarithm.",
+        "domains": "Candidates are positive integers. Each proper divisor d belongs to n.divisors and satisfies d < n. Question 1 allows every parity and every factorization.",
+        "evidence": {
+          "audit_sha256": "2f8a8dcd33df4ae523031178914a6c89b9b7c9ea50e1e59ef0e6cfe530b2120e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c14eafbce728c1caa6dc8025a68b493568e6ca6b97a5012b6a92e9b29746f2bf"
+        },
+        "nonvacuity": "The two thresholds apply to the same witness. Infinite subsets of ℕ meet the complement of each finite initial segment, and a set with a witness above every natural bound is infinite.",
+        "preparer": "site-publication-78fc8b07ffeddc25153df48ec3534f69aed2744d",
+        "reviewer": "site-review-Q8kyVAjgYU2EQqf8lrJGX01p-XPw6IgFXdyOT4w6yp0",
+        "source_sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27",
+        "target_digest": "4906b6b19df24b1e60c0a860cae0d4c20ce07818bc0470af5813f7bfbfa38cfe"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky",
@@ -35,7 +59,7 @@
         "revision": "78fc8b07ffeddc25153df48ec3534f69aed2744d",
         "sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4906b6b19df24b1e60c0a860cae0d4c20ce07818bc0470af5813f7bfbfa38cfe"
     }
   }
