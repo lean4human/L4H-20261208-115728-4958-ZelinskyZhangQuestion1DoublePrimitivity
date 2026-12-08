@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115728-4958-ZelinskyZhangQuestion1DoublePrimitivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ that are both primitive non-deficient and $\\mathrm{KL}$-primitive?\n\nWrite $\\sigma(n)=\\sum_{d\\mid n} d$ and let $\\varphi$ be Euler’s totient function. Define\n$$\n\\mathrm{KL}(n)=\\sum_{d\\mid n}d\\log\\!\\left(\\frac{d}{2\\varphi(d)}\\right).\n$$\nA positive integer $n$ is primitive non-deficient if $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$. It is $\\mathrm{KL}$-primitive if $\\mathrm{KL}(n)\\ge 0$ and $\\mathrm{KL}(d)<0$ for every positive proper divisor $d$ of $n$.",
+          "title": "Zelinsky–Zhang Question 1 on primitive non-deficiency and KL-primitivity",
+          "value": "The question asks whether there are arbitrarily large integers for which both the divisor sum and the totient-based logarithmic sum meet their respective thresholds, with each sum strictly below its threshold at every positive proper divisor."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个正整数 $n$，同时为本原非亏数和 $\\mathrm{KL}$-本原数？\n\n记 $\\sigma(n)=\\sum_{d\\mid n} d$，以 $\\varphi$ 表示欧拉函数。定义\n$$\n\\mathrm{KL}(n)=\\sum_{d\\mid n}d\\log\\!\\left(\\frac{d}{2\\varphi(d)}\\right).\n$$\n若正整数 $n$ 满足 $\\sigma(n)\\ge 2n$，且其每个正真因子 $d$ 都满足 $\\sigma(d)<2d$，则称 $n$ 为本原非亏数。若 $\\mathrm{KL}(n)\\ge 0$，且 $n$ 的每个正真因子 $d$ 都满足 $\\mathrm{KL}(d)<0$，则称 $n$ 为 $\\mathrm{KL}$-本原数。",
+          "title": "Zelinsky–Zhang 问题 1 中本原非亏数与 KL-本原数交集的无穷性",
+          "value": "这个问题问是否存在任意大的正整数，其因子和至少为本数的两倍，且基于欧拉函数的加权对数和非负，而每个正真因子的这两项和都严格低于各自的阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky",
+          "Kyle Zhang"
+        ],
+        "locator": "arXiv:2501.04209v2, §4, Question 1 and Definition 1, printed p. 12. The divisor sum and equation (6) are in §1, p. 2. The definition of primitive non-deficiency is in §1, p. 3, following the discussion on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky and Kyle Zhang posed Question 1 in the 2025 preprint. TrureTuring contributors later proved the affirmative answer by choosing a prime p in (3·2^k/2, 7·2^k/4] for large k and checking both divisor inequalities for n = 2^k p and all of its positive proper divisors. The exact formal result is ZelinskyZhangDoublePrimitive.result.",
+        "revision": "78fc8b07ffeddc25153df48ec3534f69aed2744d",
+        "sha256": "d1342f7ab7bd60453a1159781daf328cd89901db88b17405760f4cc15921ca27"
+      },
+      "state": "preparing",
+      "target_digest": "4906b6b19df24b1e60c0a860cae0d4c20ce07818bc0470af5813f7bfbfa38cfe"
+    }
+  }
 }
